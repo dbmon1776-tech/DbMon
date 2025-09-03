@@ -1,0 +1,76 @@
+"use client";
+
+import React from "react";
+import SoloCard from "../components/cards/SoloCard";
+import { SiDatabricks, SiSplunk } from "react-icons/si";
+import { MdTune } from "react-icons/md";
+import { motion } from "framer-motion";
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.2,
+      duration: 0.5,
+      ease: "easeOut",
+    },
+  }),
+};
+
+const Page = () => {
+  const data = [
+    {
+      icon: <SiDatabricks className="w-8 h-8 text-red-500" />,
+      title: "Databricks DbMon",
+      info: "Monitor jobs, clusters, and query performance in Databricks with intelligent, real-time alerting.",
+    },
+    {
+      icon: <SiSplunk className="w-8 h-8 text-purple-500" />,
+      title: "Splunk DbMon",
+      info: "Track log patterns and search performance within Splunk, with customizable dashboards and alerts.",
+    },
+    {
+      icon: <MdTune className="w-8 h-8 text-yellow-500" />,
+      title: "Custom DbMon",
+      info: "Request tailor-made monitoring for your unique infrastructure, workflows, or hybrid environments.",
+    },
+  ];
+
+  return (
+    <section className="px-6 min-h-dvh relative flex flex-col items-center">
+      <div className="absolute magic-grid opacity-50 left-0 top-0 w-full h-full">
+        <div className="absolute z-1 left-0 top-0 w-full h-full bg-gradient-to-b from-transparent to-white"></div>
+      </div>
+
+      <motion.h2
+        initial={{ opacity: 0, y: 0 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="z-2 mt-24 mb-6 uppercase text-[#262626] text-3xl font-bold tracking-wider"
+      >
+        Product
+      </motion.h2>
+
+      <section className="w-full max-w-[700px] flex flex-col">
+        <ul className="w-full flex flex-col gap-6">
+          {data.map((record, i) => (
+            <motion.li
+              key={i}
+              custom={i}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={cardVariants}
+            >
+              <SoloCard data={record} />
+            </motion.li>
+          ))}
+        </ul>
+      </section>
+    </section>
+  );
+};
+
+export default Page;
