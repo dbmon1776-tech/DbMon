@@ -23,7 +23,7 @@ export const connect = async () => {
   cached.promise =
     cached.promise ||
     mongoose.connect(MONGODB_URL, {
-      dbName: "dbmon-test",
+      dbName: "dbmon-1",
       bufferCommands: false,
       connectTimeoutMS: 30000,
     });
